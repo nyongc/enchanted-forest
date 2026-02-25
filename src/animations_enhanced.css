@@ -1,0 +1,434 @@
+/* ── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #050f08;
+  font-family: 'Crimson Text', Georgia, serif;
+  color: #e8f5e9;
+}
+input:focus   { outline: none; }
+input::placeholder { color: rgba(180,210,180,0.35); font-style: italic; }
+button { cursor: pointer; border: none; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(100,200,120,0.3); border-radius: 2px; }
+
+/* ── Core keyframes ───────────────────────────────────────────────────────── */
+@keyframes twinkle {
+  from { opacity: 0.15; transform: scale(0.7); }
+  to   { opacity: 1;    transform: scale(1.4); }
+}
+@keyframes runeFloat {
+  0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+  8%   { opacity: 0.7; }
+  92%  { opacity: 0.3; }
+  100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+@keyframes titlePulse {
+  0%,100% { filter: brightness(1); }
+  50%     { filter: brightness(1.4) drop-shadow(0 0 18px currentColor); }
+}
+@keyframes particleFall {
+  0%   { opacity: 0; transform: translate(0,-20px) rotate(0deg); }
+  10%  { opacity: 0.9; }
+  90%  { opacity: 0.5; }
+  100% { opacity: 0; transform: translate(var(--dx,40px),100vh) rotate(720deg); }
+}
+@keyframes fireflyPulse {
+  0%,100% { opacity: 0;   transform: translate(0,0) scale(0.6); }
+  30%     { opacity: 1;   transform: translate(var(--dx,50px),var(--dy,-30px)) scale(1.2); }
+  70%     { opacity: 0.7; transform: translate(var(--dx2,20px),var(--dy2,15px)) scale(1); }
+}
+@keyframes mistDrift {
+  from { transform: translateX(-4%) scaleY(1); }
+  to   { transform: translateX(4%)  scaleY(1.12); }
+}
+@keyframes npcFloat {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-6px); }
+}
+@keyframes npcTalk {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  25%     { transform: translateY(-4px) rotate(-2deg); }
+  75%     { transform: translateY(-2px) rotate(2deg); }
+}
+@keyframes npcHappy {
+  0%,100% { transform: translateY(0) scale(1); }
+  30%     { transform: translateY(-12px) scale(1.08); }
+  60%     { transform: translateY(-6px)  scale(1.04); }
+}
+@keyframes npcShock {
+  0%,100% { transform: scale(1) rotate(0deg); }
+  20%     { transform: scale(1.15) rotate(-3deg); }
+  40%     { transform: scale(0.9)  rotate(3deg); }
+  60%     { transform: scale(1.05) rotate(-2deg); }
+}
+@keyframes playerBob {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-8px); }
+}
+@keyframes playerRun {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  25%     { transform: translateY(-5px) rotate(1deg); }
+  75%     { transform: translateY(-3px) rotate(-1deg); }
+}
+@keyframes playerCheer {
+  0%,100% { transform: translateY(0) scale(1); }
+  20%     { transform: translateY(-15px) scale(1.1); }
+  50%     { transform: translateY(-8px) scale(1.05); }
+}
+@keyframes blinkAnim {
+  0%,94%,100% { transform: scaleY(1); }
+  97%         { transform: scaleY(0.08); }
+}
+@keyframes tileFloat {
+  from { transform: translateY(0px) rotate(0deg); }
+  to   { transform: translateY(-6px) rotate(1deg); }
+}
+@keyframes tileShake {
+  0%,100% { transform: translateX(0) rotate(0deg); }
+  20%     { transform: translateX(-5px) rotate(-2deg); }
+  40%     { transform: translateX(5px)  rotate(2deg); }
+  60%     { transform: translateX(-3px) rotate(-1deg); }
+}
+@keyframes tileReveal {
+  0%   { transform: rotateY(90deg) scale(0.8); opacity: 0; }
+  60%  { transform: rotateY(-8deg) scale(1.05); }
+  100% { transform: rotateY(0deg) scale(1);    opacity: 1; }
+}
+@keyframes fadeScaleIn {
+  from { opacity: 0; transform: scale(0.93) translateY(12px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+@keyframes popIn {
+  0%   { transform: scale(0.4); opacity: 0; }
+  65%  { transform: scale(1.08); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+@keyframes shakeX {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-12px); }
+  40%     { transform: translateX(12px); }
+  60%     { transform: translateX(-7px); }
+  80%     { transform: translateX(7px); }
+}
+@keyframes ringPulse {
+  0%,100% { transform: scale(1);    opacity: 0.5; }
+  50%     { transform: scale(1.18); opacity: 0.15; }
+}
+@keyframes legL {
+  0%,100% { transform: rotate(22deg);  }
+  50%     { transform: rotate(-22deg); }
+}
+@keyframes legR {
+  0%,100% { transform: rotate(-22deg); }
+  50%     { transform: rotate(22deg);  }
+}
+@keyframes ancientPulse {
+  0%,100% { filter: drop-shadow(0 0 12px #ffd700); }
+  50%     { filter: drop-shadow(0 0 35px #ffd700) drop-shadow(0 0 60px #ff9900); }
+}
+@keyframes pathGlow {
+  0%,100% { opacity: 0.3; }
+  50%     { opacity: 0.9; }
+}
+@keyframes victoryFloat {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50%     { transform: translateY(-10px) rotate(1deg); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Hearts / Lives ───────────────────────────────────────────────────────── */
+@keyframes heartBeat {
+  0%,100% { transform: scale(1); }
+  14%     { transform: scale(1.15); }
+  28%     { transform: scale(1); }
+  42%     { transform: scale(1.1); }
+  70%     { transform: scale(1); }
+}
+@keyframes heartLose {
+  0%   { transform: scale(1) rotate(0deg); filter: brightness(1); }
+  20%  { transform: scale(1.4) rotate(-10deg); filter: brightness(3) saturate(2); }
+  50%  { transform: scale(0.6) rotate(5deg);  filter: brightness(1); }
+  80%  { transform: scale(1.1) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); filter: brightness(0.3) saturate(0); }
+}
+@keyframes heartGain {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  50%  { transform: scale(1.3) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg);  opacity: 1; }
+}
+
+/* ── Combo streak ─────────────────────────────────────────────────────────── */
+@keyframes streakPop {
+  0%   { transform: translateX(-50%) scale(0.3) rotate(-10deg); opacity: 0; }
+  60%  { transform: translateX(-50%) scale(1.15) rotate(2deg);  opacity: 1; }
+  80%  { transform: translateX(-50%) scale(0.95) rotate(-1deg); }
+  100% { transform: translateX(-50%) scale(1) rotate(0deg);     opacity: 1; }
+}
+@keyframes streakNumber {
+  0%   { transform: scale(0.5) translateY(20px); opacity: 0; }
+  60%  { transform: scale(1.2) translateY(-5px); opacity: 1; }
+  100% { transform: scale(1)   translateY(0);    opacity: 1; }
+}
+@keyframes fireTrail {
+  0%   { transform: scale(1) translateY(0); opacity: 1; }
+  100% { transform: scale(0) translateY(-30px); opacity: 0; }
+}
+
+/* ── Score float ──────────────────────────────────────────────────────────── */
+@keyframes scoreFloat {
+  0%   { transform: translateY(0); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(-28px); opacity: 0; }
+}
+
+/* ── Timer ────────────────────────────────────────────────────────────────── */
+@keyframes timerUrgentPulse {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0.6; }
+}
+
+/* ── Chest ────────────────────────────────────────────────────────────────── */
+@keyframes chestFloat {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50%     { transform: translateY(-6px) rotate(1deg); }
+}
+@keyframes chestGlow {
+  0%,100% { box-shadow: 0 0 14px var(--chest-clr, #a0c880); }
+  50%     { box-shadow: 0 0 28px var(--chest-clr, #a0c880), 0 0 50px var(--chest-clr, #a0c880); }
+}
+@keyframes chestOpen {
+  0%   { transform: scale(1) rotate(0deg); }
+  20%  { transform: scale(1.15) rotate(-3deg); }
+  40%  { transform: scale(1.2)  rotate(3deg); }
+  60%  { transform: scale(1.05) rotate(-1deg); }
+  100% { transform: scale(1)    rotate(0deg); }
+}
+@keyframes burstParticle {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--bx, 30px), var(--by, -40px)) scale(0); opacity: 0; }
+}
+@keyframes legendaryChestAura {
+  0%,100% { transform: scale(1);    opacity: 0.4; }
+  50%     { transform: scale(1.25); opacity: 0.1; }
+}
+
+/* ── Hidden area ──────────────────────────────────────────────────────────── */
+@keyframes hiddenAreaReveal {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0.8); }
+  60%  { opacity: 1; transform: translateX(-50%) translateY(4px)   scale(1.04); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0)     scale(1); }
+}
+@keyframes hiddenAreaPulse {
+  0%,100% { opacity: 0.6; transform: scale(1); }
+  50%     { opacity: 1;   transform: scale(1.08); filter: brightness(1.3); }
+}
+@keyframes secretDoor {
+  0%   { transform: scaleX(1); opacity: 0.3; }
+  50%  { transform: scaleX(0); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* ── Forest wind effect ───────────────────────────────────────────────────── */
+@keyframes windSway {
+  0%,100% { transform: rotate(0deg) scaleX(1); }
+  25%     { transform: rotate(1.5deg) scaleX(1.02); }
+  75%     { transform: rotate(-1deg) scaleX(0.99); }
+}
+@keyframes windParticle {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  15%  { opacity: 0.8; }
+  85%  { opacity: 0.4; }
+  100% { transform: translate(var(--wx, 180px), var(--wy, -30px)) rotate(360deg); opacity: 0; }
+}
+@keyframes glowLightPulse {
+  0%,100% { transform: scale(0.8); opacity: 0.3; }
+  50%     { transform: scale(1.4); opacity: 0.9; }
+}
+@keyframes glowLightFloat {
+  0%,100% { transform: translate(0, 0); }
+  25%     { transform: translate(var(--glx, 20px), var(--gly, -15px)); }
+  75%     { transform: translate(var(--glx2, -10px), var(--gly2, 10px)); }
+}
+
+/* ── World Map keyframes ──────────────────────────────────────────────────── */
+@keyframes mapNodePulse {
+  0%,100% { transform: scale(1);    filter: brightness(1); }
+  50%     { transform: scale(1.07); filter: brightness(1.3) drop-shadow(0 0 10px var(--node-clr,#4dff91)); }
+}
+@keyframes mapNodeGlow {
+  0%,100% { box-shadow: 0 0 14px var(--node-clr,#4dff91); }
+  50%     { box-shadow: 0 0 28px var(--node-clr,#4dff91), 0 0 50px var(--node-clr,#4dff91); }
+}
+@keyframes pathDraw {
+  from { stroke-dashoffset: var(--path-len, 400); }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes mapFogDrift {
+  from { transform: translate(-3%,-2%) scale(1.05); }
+  to   { transform: translate(3%,2%)  scale(1); }
+}
+@keyframes mapParticle {
+  0%   { opacity: 0; transform: translate(0,0) scale(0.5); }
+  30%  { opacity: 0.9; }
+  70%  { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(var(--mpx,20px),var(--mpy,-40px)) scale(1.2); }
+}
+@keyframes lockedShake {
+  0%,100% { transform: translateX(0); }
+  25%     { transform: translateX(-5px) rotate(-3deg); }
+  75%     { transform: translateX(5px)  rotate(3deg); }
+}
+@keyframes completedStar {
+  0%,100% { transform: rotate(0deg) scale(1); }
+  50%     { transform: rotate(180deg) scale(1.2); }
+}
+@keyframes unlockFlash {
+  0%   { opacity: 0; transform: scale(0.3); }
+  40%  { opacity: 1; transform: scale(1.3); }
+  70%  { transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes hiddenNodeBlink {
+  0%,90%,100% { opacity: 0.7; }
+  95%         { opacity: 0.2; }
+}
+
+/* ── Boss encounter keyframes ─────────────────────────────────────────────── */
+@keyframes bossEntrance {
+  0%   { transform: translateX(120%) scale(0.5); opacity: 0; }
+  60%  { transform: translateX(-5%)  scale(1.08); opacity: 1; }
+  80%  { transform: translateX(3%)   scale(0.97); }
+  100% { transform: translateX(0%)   scale(1); opacity: 1; }
+}
+@keyframes bossFloat {
+  0%,100% { transform: translateY(0px)   rotate(0deg); }
+  33%     { transform: translateY(-10px) rotate(-1.5deg); }
+  66%     { transform: translateY(-5px)  rotate(1deg); }
+}
+@keyframes bossAttack {
+  0%   { transform: translateX(0) scale(1); }
+  20%  { transform: translateX(-40px) scale(1.15); }
+  50%  { transform: translateX(8px) scale(1.05); }
+  100% { transform: translateX(0) scale(1); }
+}
+@keyframes bossHit {
+  0%   { filter: brightness(1);    transform: scale(1); }
+  20%  { filter: brightness(3) saturate(0) invert(1); transform: scale(0.93); }
+  50%  { filter: brightness(2);    transform: scale(1.04); }
+  100% { filter: brightness(1);    transform: scale(1); }
+}
+@keyframes bossDefeat {
+  0%   { transform: scale(1) rotate(0deg);     opacity: 1; filter: brightness(1); }
+  20%  { transform: scale(1.2) rotate(-5deg);  filter: brightness(4) saturate(2); }
+  50%  { transform: scale(0.8) rotate(8deg);   opacity: 0.7; }
+  80%  { transform: scale(1.4) rotate(-3deg);  opacity: 0.3; filter: blur(4px); }
+  100% { transform: scale(0) rotate(15deg);    opacity: 0;   filter: blur(8px); }
+}
+@keyframes bossIdleGlow {
+  0%,100% { filter: drop-shadow(0 0 8px  var(--boss-clr,#ff0000)); }
+  50%     { filter: drop-shadow(0 0 22px var(--boss-clr,#ff0000)) drop-shadow(0 0 40px var(--boss-clr,#ff0000)); }
+}
+@keyframes bossHPDrain {
+  from { width: var(--from-w, 100%); }
+  to   { width: var(--to-w, 0%); }
+}
+@keyframes hpOrbDie {
+  0%   { transform: scale(1);   opacity: 1; filter: brightness(1); }
+  40%  { transform: scale(1.5); filter: brightness(3); }
+  100% { transform: scale(0);   opacity: 0; filter: blur(3px); }
+}
+@keyframes screenShake {
+  0%,100% { transform: translate(0,0); }
+  10%     { transform: translate(-8px,-4px); }
+  20%     { transform: translate(8px,4px); }
+  30%     { transform: translate(-6px,6px); }
+  40%     { transform: translate(6px,-6px); }
+  50%     { transform: translate(-4px,2px); }
+  60%     { transform: translate(4px,-2px); }
+  70%     { transform: translate(-2px,4px); }
+  80%     { transform: translate(2px,-4px); }
+  90%     { transform: translate(-1px,1px); }
+}
+@keyframes bossArenaIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes bossTextFlicker {
+  0%,95%,100% { opacity: 1; }
+  96%,98%     { opacity: 0.4; }
+}
+@keyframes thunderFlash {
+  0%,100% { opacity: 0; }
+  5%,15%  { opacity: 0.3; }
+  10%     { opacity: 0.8; }
+}
+@keyframes bossDefeatedGlow {
+  from { opacity: 0; transform: scale(0.5); }
+  50%  { opacity: 1; transform: scale(1.15); }
+  to   { opacity: 0; transform: scale(2); }
+}
+
+/* ── Utility animations ───────────────────────────────────────────────────── */
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes pulseOpacity {
+  0%,100% { opacity: 0.7; }
+  50%     { opacity: 1; }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes countBounce {
+  0%,100% { transform: scale(1); }
+  40%     { transform: scale(1.4); }
+  60%     { transform: scale(0.9); }
+}
+
+/* ── Hint charge pulse ────────────────────────────────────────────────────── */
+@keyframes hintPop {
+  0%   { transform: scale(0.5) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.2) rotate(5deg);   opacity: 1; }
+  100% { transform: scale(1)   rotate(0deg);   opacity: 1; }
+}
+
+/* ── Timed mode flash ─────────────────────────────────────────────────────── */
+@keyframes timedFlash {
+  0%,100% { background: transparent; }
+  50%     { background: rgba(255,50,50,0.08); }
+}
+
+/* ── Death screen ─────────────────────────────────────────────────────────── */
+@keyframes deathFade {
+  0%   { opacity: 0; }
+  30%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes deathShatter {
+  0%   { transform: scale(1) rotate(0deg);   opacity: 1; filter: brightness(1); }
+  25%  { transform: scale(1.1) rotate(-5deg); filter: brightness(2) saturate(2); }
+  60%  { transform: scale(0.7) rotate(10deg); opacity: 0.5; filter: blur(2px); }
+  100% { transform: scale(0) rotate(20deg);   opacity: 0; filter: blur(8px); }
+}
+
+/* ── Ambient glowing lights (forest effect) ───────────────────────────────── */
+.ambient-light {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: glowLightPulse var(--gl-dur, 3s) var(--gl-del, 0s) ease-in-out infinite,
+             glowLightFloat  var(--gl-fdur, 5s) var(--gl-fdel, 0s) ease-in-out infinite;
+}
+
+/* ── Chest hover tooltip fix ──────────────────────────────────────────────── */
+div:hover > .chest-tooltip { opacity: 1 !important; }
+
+/* ── Google Fonts import ──────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
